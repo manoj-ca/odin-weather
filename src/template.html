@@ -1,11 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Odin Weather</title>
 </head>
+
 <body>
-  <img src="./images/dashboard.svg" width="500px" />
+  <div class="app-container">
+    <header>
+      <div class="logo">
+        <h1>OdinWeather</h1>
+      </div>
+      <div class="header-actions">
+        <label class="unit-toggle">
+          <input type="checkbox" id="unit-checkbox">
+          <span class="toggle-slider">
+            <span class="toggle-c">&deg;C</span>
+            <span class="toggle-f">&deg;F</span>
+          </span>
+        </label>
+        <form id="search-form" class="search-bar">
+          <input type="text" id="search-input" placeholder="Search for a city..." required>
+          <button type="submit" id="search-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" class="search-icon">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </header>
+
+    <main id="weather-display" class="hidden">
+      <section class="current-weather">
+        <div class="main-info">
+          <h2 id="location-name">London, UK</h2>
+          <p id="weather-description">Cloudy</p>
+          <div class="temp-display">
+            <span id="current-temp">22</span><span class="unit">&deg;C</span>
+          </div>
+        </div>
+
+        <div class="weather-details">
+          <div class="detail-item">
+            <span class="label">Feels Like</span>
+            <span id="feels-like" class="value">24&deg;C</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Humidity</span>
+            <span id="humidity" class="value">65%</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">Wind</span>
+            <span id="wind-speed" class="value">12 km/h</span>
+          </div>
+          <div class="detail-item">
+            <span class="label">UV Index</span>
+            <span id="uv-index" class="value">4</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="forecast">
+        <h3>7-Day Forecast</h3>
+        <div id="forecast-container" class="forecast-grid">
+          <!-- Forecast items will be injected here -->
+        </div>
+      </section>
+    </main>
+
+    <div id="loading" class="loading-state hidden">
+      <div class="loader"></div>
+      <p>Fetching weather data...</p>
+    </div>
+
+    <div id="error-message" class="error-container hidden">
+      <p id="error-text">Something went wrong. Please try again.</p>
+    </div>
+
+    <div id="welcome-screen" class="welcome-screen">
+      <div class="welcome-content">
+        <h2>Welcome to OdinWeather</h2>
+        <p>Get real-time weather updates for any city in the world.</p>
+        <div class="hero-image">
+          <!-- Placeholder for dynamic icon or image -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+            stroke-linejoin="round" class="hero-icon">
+            <path d="M17.5 19a3.5 3.5 0 0 0 0-7h-1.5a7 7 0 1 0-14 0h1.5a3.5 3.5 0 0 0 0 7z"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
+
 </html>
