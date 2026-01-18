@@ -1,11 +1,12 @@
 
 import "./styles.css";
-import { greeting } from "./greeting.js";
+import { weatherdata } from "./weather.js";
 import odinImage from "./images/odin.png";
-   
+
 const image = document.createElement("img");
 image.src = odinImage;
-   
+
 document.body.appendChild(image);
 
-console.log(greeting);
+const res = await weatherdata();
+console.log(res);
